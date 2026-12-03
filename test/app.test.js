@@ -125,3 +125,18 @@ test('provider is selected from the environment', () => {
   assert.equal(createProviderFromEnv({ RAILDATA_API_KEY: 'k' }).name, 'darwin');
   assert.equal(createProviderFromEnv({ RAILDATA_API_KEY: 'k', RAIL_DATA_PROVIDER: 'demo' }).name, 'demo');
 });
+
+test('malformed request URLs are rejected without crashing the server', async (t) => {
+  const request = await startServer(t);
+  const handler = createApp({ provider: createDemoProvider(), store: createQueryStore() });
+  const res = {
+    status: null,
+    writeHead(status) {
+      this.status = status;
+    },
+    end() {},
+  };
+  await handler({ url: '//', method: 'GET' }, res);
+  assert.equal(res.status, 400);
+  assert.equal((await request('/api/config')).status, 200);
+});

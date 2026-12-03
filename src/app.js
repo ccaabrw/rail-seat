@@ -72,7 +72,12 @@ async function asClientErrors(fn) {
 
 function createApp({ provider, store }) {
   return async function handler(req, res) {
-    const url = new URL(req.url, 'http://localhost');
+    let url;
+    try {
+      url = new URL(req.url, 'http://localhost');
+    } catch {
+      return send(res, 400, { error: 'Invalid URL' });
+    }
     const { pathname } = url;
     try {
       if (req.method === 'GET' && STATIC_FILES[pathname]) {
