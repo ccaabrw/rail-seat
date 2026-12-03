@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rail Seat – UK train seat reservations</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Rail Seat</h1>
+      <p class="subtitle">Seat reservations for UK trains</p>
+      <span id="provider" class="badge" title="Data source"></span>
+    </header>
+
+    <main>
+      <section id="queries-panel" class="panel">
+        <h2>Saved queries</h2>
+        <ul id="query-list" class="query-list"></ul>
+
+        <h3>Add a query</h3>
+        <form id="query-form" autocomplete="off">
+          <label>Name <input name="name" placeholder="e.g. Taunton to Paddington" maxlength="100" /></label>
+          <label>From (CRS) <input name="from" list="stations" required pattern="[A-Za-z]{3}" placeholder="TAU" /></label>
+          <label>To (CRS) <input name="to" list="stations" required pattern="[A-Za-z]{3}" placeholder="PAD" /></label>
+          <label>Operator
+            <select name="operator" id="operator-select">
+              <option value="">Any operator</option>
+            </select>
+          </label>
+          <button type="submit">Save query</button>
+          <p id="form-error" class="error" role="alert"></p>
+        </form>
+        <datalist id="stations"></datalist>
+        <p class="hint">Only direct trains (calling at the destination) are listed.</p>
+      </section>
+
+      <section id="trains-panel" class="panel">
+        <div class="panel-header">
+          <h2 id="trains-title">Trains</h2>
+          <label class="inline">Date <input type="date" id="date" /></label>
+        </div>
+        <p id="trains-status" class="status">Select a saved query to list trains.</p>
+        <table id="trains-table" hidden>
+          <thead>
+            <tr>
+              <th>Dep</th>
+              <th>Expected</th>
+              <th>Arr</th>
+              <th>Operator</th>
+              <th>Plat</th>
+              <th>Coaches</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="seats-panel" class="panel wide">
+        <div class="panel-header">
+          <h2 id="seats-title">Seat map</h2>
+          <div class="controls">
+            <label class="inline"><input type="checkbox" id="auto-refresh" /> Auto refresh (60s)</label>
+            <button type="button" id="refresh-seats" disabled>Refresh</button>
+          </div>
+        </div>
+        <p id="seats-status" class="status">Choose a train to view its seat reservations.</p>
+        <div id="seats-content" hidden>
+          <p id="service-route" class="route"></p>
+          <div id="summary" class="summary"></div>
+          <div class="legend">
+            <span><i class="seat available"></i> Available</span>
+            <span><i class="seat reserved"></i> Reserved</span>
+            <span><i class="seat occupied-estimate"></i> Occupied (estimated)</span>
+            <span><i class="seat unknown"></i> Unknown</span>
+            <span><i class="seat window-marker"></i> Window seat</span>
+          </div>
+          <label class="inline">Highlight reservations from
+            <select id="segment-filter"><option value="">All stations</option></select>
+          </label>
+          <div id="train" class="train" aria-label="Seat map"></div>
+          <p id="seat-detail" class="seat-detail"></p>
+          <ul id="notes" class="notes"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
